@@ -1,0 +1,71 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the CAS caslib: casuser is an ordinary library here */
+4          libname casuser "%sysfunc(pathname(work))";
+NOTE: Library CASUSER assigned path=/tmp/work/r_1ef60299687646c7a588a72f599a0891/work/31d29d96-09e9-4f65-a420-fa790ad1cf50.
+5
+6          /* small sample shaped like ENGINE_TRAINING.csv and the scoring table:
+7             engine, cycle and 24 interval inputs x1-x24 */
+8          data casuser.engine_training;
+9            array x[24] x1-x24;
+10           do engine=1 to 3; do cycle=1 to 20;
+11             do j=1 to 24; x[j]=rannor(7)+0.1*j; end;
+12             output;
+13           end; end;
+14           drop j;
+15         run;
+NOTE: DATA CASUSER.ENGINE_TRAINING
+
+
+NOTE: The data set CASUSER.ENGINE_TRAINING has 60 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         data casuser.test_anomalia;
+18           array x[24] x1-x24;
+19           do engine=100 to 100; do cycle=1 to 30;
+20             do j=1 to 24; x[j]=rannor(11)+0.1*j+(cycle>25)*3; end;
+21             output;
+22           end; end;
+23           drop j;
+24         run;
+NOTE: DATA CASUSER.TEST_ANOMALIA
+
+
+NOTE: The data set CASUSER.TEST_ANOMALIA has 30 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         proc svdd data=casuser.engine_training;
+27           input x1-x24 / level=interval;
+28           id _all_;
+29           solver actset;
+30           kernel rbf / bw=94;
+31           savestate rstore=casuser.state_s;
+32          ods output TrainingResults=results ;
+33         run;
+NOTE: PROC SVDD data=CASUSER.ENGINE_TRAINING
+
+NOTE: ODS OUTPUT: TrainingResults -> WORK.RESULTS
+NOTE: PROC SVDD: the model store CASUSER.STATE_S was written.
+NOTE: PROC SVDD completed.
+34
+35         proc sql;
+36          select Value into :Rsqr
+37         	from work.results
+38         	where description='Threshold R Square Value';
+39         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+40
+41
+42         proc astore;
+43             score data=casuser.test_anomalia out=casuser.all_out rstore=casuser.state_s;
+44         run;
+NOTE: PROC ASTORE 
+
+NOTE: The data set CASUSER.ALL_OUT has 30 observations and 28 variables.

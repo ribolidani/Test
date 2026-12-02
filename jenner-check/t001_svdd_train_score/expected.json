@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-02T23:45:00Z",
+  "_captured_run_id": "r_1ef60299687646c7a588a72f599a0891",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC SVDD completed.",
+    "NOTE: PROC SVDD: the model store CASUSER.STATE_S was written.",
+    "NOTE: The data set CASUSER.ALL_OUT has 30 observations and 28 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

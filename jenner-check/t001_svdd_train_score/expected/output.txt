@@ -1,0 +1,55 @@
+                                                   The Jenner System             23:41 Wednesday, December 2, 2026     1
+
+                                                   Number of Observations        
+
+                                            Number of Observations Read  60      
+                                            Number of Observations Used  60      
+
+                                                   Model Information              
+
+                                      Optimization Method           Active Set    
+                                      Kernel Type                   RBF           
+                                      RBF Kernel Bandwidth          94            
+                                      Bandwidth Selection Method    User specified
+                                      Bandwidth Relative Scale      75.311255968  
+                                      Expected Outlier Fraction     1E-6          
+                                      Optimization Tolerance        0.0001        
+                                      Number of Interval Variables  24            
+                                      Number of Nominal Variables   0             
+
+                                                    Training Results                
+
+                                     Number of Support Vectors              12      
+                                     Number of Support Vectors on Boundary  12      
+                                     Number of Dropped Observations         0       
+                                     Threshold R Square Value               0.00392 
+                                     Constant (C_r) Value                   0.99608 
+                                     Run Time (seconds)                     0.00013 
+
+                                                  Optimization Summary       
+
+                                           Number of Iterations  1           
+                                           Objective Value       0.9960826073
+                                           Infeasibility         0           
+                                           Optimization Status   Optimal     
+                                           Degenerate            No          
+
+
+                                                   The Jenner System             23:41 Wednesday, December 2, 2026     2
+
+   Value
+--------
+ 0.00392
+
+                                                   The Jenner System             23:41 Wednesday, December 2, 2026     3
+
+
+                                                  The ASTORE Procedure
+
+Task Timing
+
+  Task              Seconds
+  Loading the Store  0.0003
+  Scoring            0.0007
+  Total              0.0023
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_svdd_train_score",
+  "source_file": "SVDD Engine.sas",
+  "source_blob_sha": "c0be950659e9207ceacaca4bdd1116a292bb5386",
+  "source_commit": "1f4b23d64a31baf607df92ea68fb24cb26638894",
+  "notes": "PROC SVDD training, the PROC SQL threshold lookup and the PROC ASTORE score step from SVDD Engine.sas, unmodified; the two CSV imports and CAS session lines are replaced by small generated tables in autoexec.sas and casuser is a plain library. The SGPLOT step is not included."
+}
